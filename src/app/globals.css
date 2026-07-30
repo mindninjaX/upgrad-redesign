@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   upGrad design system — light, red-on-white, editorial.
+   Tokens sourced from upGrad's StyleKit (Jul 2026); scale + motion added for
+   the premium polish pass. Change a token here and it propagates everywhere.
+   ============================================================================ */
+@theme {
+  /* Brand + ink */
+  --color-brand: #ee2c3c;
+  --color-brand-dark: #c4212f;
+  --color-brand-2: #ff5a3c;      /* warm coral, gradient partner to brand */
+  --color-brand-tint: #fef3f3;   /* palest red wash */
+  --color-brand-glow: #ffe9ea;   /* soft halo behind hero */
+  --color-ink: #14161a;
+  --color-ink-2: #333333;
+  --color-muted: #6b7079;
+  --color-line: #e9e9ee;
+  --color-soft: #f6f7f9;         /* section alternation surface */
+  --color-dark: #14161c;         /* deep neutral for dark bands/footer */
+  --color-dark-2: #1e222b;
+  --color-blue: #2065aa;
+
+  /* Elevation — soft, layered, quiet at rest and lifting on hover */
+  --shadow-card: 0 1px 2px rgba(20, 22, 26, 0.04), 0 10px 30px -12px rgba(20, 22, 26, 0.12);
+  --shadow-card-hover: 0 2px 6px rgba(20, 22, 26, 0.05), 0 26px 50px -18px rgba(20, 22, 26, 0.18);
+  --shadow-float: 0 12px 44px -8px rgba(20, 22, 26, 0.16);
+  --shadow-lg: 0 40px 80px -32px rgba(20, 22, 26, 0.28);
+  --shadow-brand: 0 12px 30px -10px rgba(238, 44, 60, 0.5);
+
+  /* Editorial type scale (size · line-height · tracking · weight) */
+  --text-display: clamp(2.65rem, 5.6vw, 4.75rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.033em;
+  --text-display--font-weight: 800;
+
+  --text-h1: clamp(2.2rem, 4.4vw, 3.4rem);
+  --text-h1--line-height: 1.06;
+  --text-h1--letter-spacing: -0.028em;
+  --text-h1--font-weight: 800;
+
+  --text-h2: clamp(1.9rem, 3.4vw, 2.85rem);
+  --text-h2--line-height: 1.08;
+  --text-h2--letter-spacing: -0.024em;
+  --text-h2--font-weight: 800;
+
+  --text-h3: clamp(1.2rem, 1.5vw, 1.45rem);
+  --text-h3--line-height: 1.25;
+  --text-h3--letter-spacing: -0.012em;
+  --text-h3--font-weight: 700;
+
+  --text-lead: clamp(1.05rem, 1.35vw, 1.28rem);
+  --text-lead--line-height: 1.55;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Wire the next/font variable into Tailwind's font-sans. */
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ---------------------------------------------------------------- base ---- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px; /* sticky nav offset for in-page anchors */
+  overflow-x: clip; /* guard against stray horizontal overflow; safe with sticky */
+}
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection {
+  background: color-mix(in srgb, var(--color-brand) 22%, transparent);
+}
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* --------------------------------------------------------- utilities ------ */
+
+/* Eyebrow — the small red tracked label above headings. */
+.eyebrow {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-brand);
+}
+
+/* Highlighted keyword inside a heading: red ink with a subtle underline stroke. */
+.accent {
+  color: var(--color-brand);
+  background-image: linear-gradient(
+    180deg,
+    transparent 86%,
+    color-mix(in srgb, var(--color-brand) 30%, transparent) 86%
+  );
+}
+
+/* Attention cue: a soft pulsing ring to signal "this is interactive / click here". */
+@keyframes cue-ring {
+  0% { box-shadow: 0 0 0 0 rgba(238, 44, 60, 0.35); }
+  70% { box-shadow: 0 0 0 10px rgba(238, 44, 60, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(238, 44, 60, 0); }
+}
+.cue-ring {
+  animation: cue-ring 2.4s var(--ease-out) infinite;
+}
+
+/* Gentle horizontal nudge for "next step" arrows/hints. */
+@keyframes cue-nudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(4px); }
+}
+.cue-nudge {
+  animation: cue-nudge 1.6s ease-in-out infinite;
+}
+
+/* Scroll-in reveal (paired with the Reveal component). */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+  will-change: opacity, transform;
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Marquee for the logo ribbon. */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .marquee-track { animation: none; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
